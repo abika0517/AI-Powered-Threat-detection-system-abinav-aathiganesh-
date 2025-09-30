@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuard AI - Cybersecurity Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>CyberGuard AI</h1>
+                <span class="tagline">AI-Powered Cybersecurity</span>
+            </div>
+            <div class="header-actions">
+                <div class="alert-indicator">
+                    <span class="alert-count">3</span>
+                    <span class="alert-text">Active Alerts</span>
+                </div>
+                <div class="user-info">
+                    <span class="user-name">Admin User</span>
+                    <span class="company">SecureTech Pvt Ltd</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item active" data-module="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </li>
+                <li class="nav-item" data-module="threat-detection">
+                    <span class="nav-icon">🛡️</span>
+                    <span class="nav-text">Threat Detection</span>
+                </li>
+                <li class="nav-item" data-module="phishing-protection">
+                    <span class="nav-icon">📧</span>
+                    <span class="nav-text">Phishing Protection</span>
+                </li>
+                <li class="nav-item" data-module="ransomware-prevention">
+                    <span class="nav-icon">🔒</span>
+                    <span class="nav-text">Ransomware Prevention</span>
+                </li>
+                <li class="nav-item" data-module="vulnerability-assessment">
+                    <span class="nav-icon">🔍</span>
+                    <span class="nav-text">Vulnerability Assessment</span>
+                </li>
+                <li class="nav-item" data-module="network-monitoring">
+                    <span class="nav-icon">🌐</span>
+                    <span class="nav-text">Network Monitoring</span>
+                </li>
+                <li class="nav-item" data-module="compliance">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-text">Compliance</span>
+                </li>
+                <li class="nav-item" data-module="subscription">
+                    <span class="nav-icon">💳</span>
+                    <span class="nav-text">Subscription</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Module -->
+            <div id="dashboard" class="module active">
+                <div class="module-header">
+                    <h2>Security Dashboard</h2>
+                    <p>Real-time overview of your cybersecurity posture</p>
+                </div>
+
+                <!-- Security Metrics Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-card risk-score">
+                        <div class="metric-header">
+                            <h3>Overall Risk Score</h3>
+                            <span class="status-indicator medium">Medium Risk</span>
+                        </div>
+                        <div class="metric-value">73/100</div>
+                        <div class="metric-trend">↓ 5 points from last week</div>
+                    </div>
+
+                    <div class="metric-card threats">
+                        <div class="metric-header">
+                            <h3>Threats Detected</h3>
+                            <span class="status-indicator high">Active</span>
+                        </div>
+                        <div class="metric-value">1,247</div>
+                        <div class="metric-subvalue">1,198 blocked (96.1%)</div>
+                    </div>
+
+                    <div class="metric-card vulnerabilities">
+                        <div class="metric-header">
+                            <h3>Vulnerabilities</h3>
+                            <span class="status-indicator high">Action Required</span>
+                        </div>
+                        <div class="metric-value">23</div>
+                        <div class="metric-subvalue">2 Critical, 5 High</div>
+                    </div>
+
+                    <div class="metric-card compliance">
+                        <div class="metric-header">
+                            <h3>CERT-In Compliance</h3>
+                            <span class="status-indicator low">Good</span>
+                        </div>
+                        <div class="metric-value">89%</div>
+                        <div class="metric-subvalue">3 open findings</div>
+                    </div>
+                </div>
+
+                <!-- Charts and Recent Activity -->
+                <div class="dashboard-grid">
+                    <div class="chart-container">
+                        <h3>Threat Activity (Last 24 Hours)</h3>
+                        <canvas id="threatChart" style="position: relative; height: 300px;"></canvas>
+                    </div>
+
+                    <div class="recent-threats">
+                        <h3>Recent Security Events</h3>
+                        <div class="threat-list">
+                            <div class="threat-item high">
+                                <div class="threat-info">
+                                    <div class="threat-type">Phishing Email</div>
+                                    <div class="threat-time">08:45 AM</div>
+                                </div>
+                                <div class="threat-status blocked">Blocked</div>
+                                <div class="threat-confidence">94% confidence</div>
+                            </div>
+                            <div class="threat-item critical">
+                                <div class="threat-info">
+                                    <div class="threat-type">Malware Detection</div>
+                                    <div class="threat-time">08:30 AM</div>
+                                </div>
+                                <div class="threat-status quarantined">Quarantined</div>
+                                <div class="threat-confidence">98% confidence</div>
+                            </div>
+                            <div class="threat-item medium">
+                                <div class="threat-info">
+                                    <div class="threat-type">Suspicious Network Activity</div>
+                                    <div class="threat-time">08:15 AM</div>
+                                </div>
+                                <div class="threat-status monitoring">Monitoring</div>
+                                <div class="threat-confidence">76% confidence</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Recommendations -->
+                <div class="ai-recommendations">
+                    <h3>🤖 AI Security Recommendations</h3>
+                    <div class="recommendation-list">
+                        <div class="recommendation-item">
+                            <div class="recommendation-priority high">High Priority</div>
+                            <div class="recommendation-text">Enable multi-factor authentication for all admin accounts</div>
+                            <div class="recommendation-impact">Reduces account compromise risk by 78%</div>
+                            <button class="btn btn--primary btn--sm">Implement</button>
+                        </div>
+                        <div class="recommendation-item">
+                            <div class="recommendation-priority medium">Medium Priority</div>
+                            <div class="recommendation-text">Update incident response plan to align with new CERT-In guidelines</div>
+                            <div class="recommendation-impact">Ensures regulatory compliance</div>
+                            <button class="btn btn--secondary btn--sm">Review</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Threat Detection Module -->
+            <div id="threat-detection" class="module">
+                <div class="module-header">
+                    <h2>Threat Detection</h2>
+                    <p>AI-powered real-time threat monitoring and analysis</p>
+                </div>
+
+                <div class="threat-detection-grid">
+                    <div class="detection-stats">
+                        <h3>Detection Statistics</h3>
+                        <div class="stat-grid">
+                            <div class="stat-item">
+                                <div class="stat-value">1,247</div>
+                                <div class="stat-label">Total Threats</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">96.1%</div>
+                                <div class="stat-label">Block Rate</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">2.3s</div>
+                                <div class="stat-label">Avg Detection Time</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">0.8%</div>
+                                <div class="stat-label">False Positives</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="threat-types">
+                        <h3>Threat Classification</h3>
+                        <div class="threat-type-list">
+                            <div class="threat-type-item">
+                                <span class="threat-name">Malware</span>
+                                <span class="threat-count">567</span>
+                                <div class="threat-bar">
+                                    <div class="threat-progress" style="width: 45%"></div>
+                                </div>
+                            </div>
+                            <div class="threat-type-item">
+                                <span class="threat-name">Phishing</span>
+                                <span class="threat-count">423</span>
+                                <div class="threat-bar">
+                                    <div class="threat-progress" style="width: 34%"></div>
+                                </div>
+                            </div>
+                            <div class="threat-type-item">
+                                <span class="threat-name">DDoS</span>
+                                <span class="threat-count">156</span>
+                                <div class="threat-bar">
+                                    <div class="threat-progress" style="width: 12%"></div>
+                                </div>
+                            </div>
+                            <div class="threat-type-item">
+                                <span class="threat-name">Ransomware</span>
+                                <span class="threat-count">89</span>
+                                <div class="threat-bar">
+                                    <div class="threat-progress" style="width: 7%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="live-threats">
+                    <h3>Live Threat Feed</h3>
+                    <div class="threat-feed">
+                        <div class="feed-item">
+                            <span class="timestamp">09:02:15</span>
+                            <span class="threat-indicator critical">CRITICAL</span>
+                            <span class="threat-description">Advanced persistent threat detected from IP 192.168.1.45</span>
+                            <button class="btn btn--primary btn--sm">Investigate</button>
+                        </div>
+                        <div class="feed-item">
+                            <span class="timestamp">09:01:43</span>
+                            <span class="threat-indicator high">HIGH</span>
+                            <span class="threat-description">Suspicious PowerShell execution on Workstation-03</span>
+                            <button class="btn btn--secondary btn--sm">Review</button>
+                        </div>
+                        <div class="feed-item">
+                            <span class="timestamp">09:00:22</span>
+                            <span class="threat-indicator medium">MEDIUM</span>
+                            <span class="threat-description">Multiple failed login attempts detected</span>
+                            <button class="btn btn--outline btn--sm">Monitor</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phishing Protection Module -->
+            <div id="phishing-protection" class="module">
+                <div class="module-header">
+                    <h2>Phishing Protection</h2>
+                    <p>Advanced email security and phishing detection</p>
+                </div>
+
+                <div class="phishing-stats-grid">
+                    <div class="phishing-card">
+                        <h3>Email Security Status</h3>
+                        <div class="security-metric">
+                            <div class="metric-large">423</div>
+                            <div class="metric-label">Phishing Attempts Blocked</div>
+                        </div>
+                        <div class="security-details">
+                            <div class="detail-row">
+                                <span>Emails Scanned</span>
+                                <span>12,567</span>
+                            </div>
+                            <div class="detail-row">
+                                <span>Malicious URLs Blocked</span>
+                                <span>89</span>
+                            </div>
+                            <div class="detail-row">
+                                <span>Suspicious Attachments</span>
+                                <span>34</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="phishing-card">
+                        <h3>User Training Status</h3>
+                        <div class="training-progress">
+                            <div class="progress-circle">
+                                <div class="progress-value">78%</div>
+                            </div>
+                            <div class="training-stats">
+                                <div>22/28 employees trained</div>
+                                <div>Last simulation: 95% pass rate</div>
+                                <div>Next training: Oct 15, 2025</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phishing-incidents">
+                    <h3>Recent Phishing Incidents</h3>
+                    <table class="incidents-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Sender</th>
+                                <th>Subject</th>
+                                <th>Risk Level</th>
+                                <th>Action Taken</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>08:45 AM</td>
+                                <td>noreply@bankingalert.com</td>
+                                <td>Urgent: Account Verification Required</td>
+                                <td><span class="risk-badge high">High</span></td>
+                                <td>Blocked & Quarantined</td>
+                            </tr>
+                            <tr>
+                                <td>08:32 AM</td>
+                                <td>support@microsoft-security.net</td>
+                                <td>Security Alert: Suspicious Activity</td>
+                                <td><span class="risk-badge critical">Critical</span></td>
+                                <td>Blocked & Reported</td>
+                            </tr>
+                            <tr>
+                                <td>08:15 AM</td>
+                                <td>admin@company-update.biz</td>
+                                <td>Important Company Policy Update</td>
+                                <td><span class="risk-badge medium">Medium</span></td>
+                                <td>Quarantined</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Ransomware Prevention Module -->
+            <div id="ransomware-prevention" class="module">
+                <div class="module-header">
+                    <h2>Ransomware Prevention</h2>
+                    <p>Proactive ransomware detection and file protection</p>
+                </div>
+
+                <div class="ransomware-status-grid">
+                    <div class="status-card protected">
+                        <div class="status-icon">🛡️</div>
+                        <div class="status-info">
+                            <h3>System Protected</h3>
+                            <p>Real-time monitoring active</p>
+                        </div>
+                        <div class="status-value">100%</div>
+                    </div>
+
+                    <div class="status-card backups">
+                        <div class="status-icon">💾</div>
+                        <div class="status-info">
+                            <h3>Backup Status</h3>
+                            <p>Last backup: 2 hours ago</p>
+                        </div>
+                        <div class="status-value">✓</div>
+                    </div>
+
+                    <div class="status-card recovery">
+                        <div class="status-icon">⏱️</div>
+                        <div class="status-info">
+                            <h3>Recovery Time</h3>
+                            <p>Estimated RTO</p>
+                        </div>
+                        <div class="status-value">15min</div>
+                    </div>
+                </div>
+
+                <div class="file-monitoring">
+                    <h3>File Integrity Monitoring</h3>
+                    <div class="monitoring-stats">
+                        <div class="monitor-item">
+                            <span class="monitor-path">C:\Users\Documents\</span>
+                            <span class="monitor-files">1,234 files</span>
+                            <span class="monitor-status safe">Safe</span>
+                        </div>
+                        <div class="monitor-item">
+                            <span class="monitor-path">D:\Company Data\</span>
+                            <span class="monitor-files">5,678 files</span>
+                            <span class="monitor-status safe">Safe</span>
+                        </div>
+                        <div class="monitor-item">
+                            <span class="monitor-path">\\Server\Shared\</span>
+                            <span class="monitor-files">2,345 files</span>
+                            <span class="monitor-status warning">Monitoring</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="threat-signatures">
+                    <h3>Ransomware Signatures</h3>
+                    <div class="signature-list">
+                        <div class="signature-item">
+                            <span class="signature-name">WannaCry Variant</span>
+                            <span class="signature-updated">Updated 2 hours ago</span>
+                            <span class="signature-status active">Active</span>
+                        </div>
+                        <div class="signature-item">
+                            <span class="signature-name">Ryuk Family</span>
+                            <span class="signature-updated">Updated 4 hours ago</span>
+                            <span class="signature-status active">Active</span>
+                        </div>
+                        <div class="signature-item">
+                            <span class="signature-name">Maze Ransomware</span>
+                            <span class="signature-updated">Updated 6 hours ago</span>
+                            <span class="signature-status active">Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vulnerability Assessment Module -->
+            <div id="vulnerability-assessment" class="module">
+                <div class="module-header">
+                    <h2>Vulnerability Assessment</h2>
+                    <p>Comprehensive security vulnerability analysis and management</p>
+                </div>
+
+                <div class="vulnerability-overview">
+                    <div class="vuln-summary">
+                        <h3>Vulnerability Summary</h3>
+                        <div class="vuln-stats">
+                            <div class="vuln-stat critical">
+                                <div class="vuln-count">2</div>
+                                <div class="vuln-label">Critical</div>
+                            </div>
+                            <div class="vuln-stat high">
+                                <div class="vuln-count">5</div>
+                                <div class="vuln-label">High</div>
+                            </div>
+                            <div class="vuln-stat medium">
+                                <div class="vuln-count">8</div>
+                                <div class="vuln-label">Medium</div>
+                            </div>
+                            <div class="vuln-stat low">
+                                <div class="vuln-count">8</div>
+                                <div class="vuln-label">Low</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scan-status">
+                        <h3>Last Security Scan</h3>
+                        <div class="scan-info">
+                            <div class="scan-date">September 29, 2025</div>
+                            <div class="scan-duration">Duration: 2h 15m</div>
+                            <div class="scan-coverage">Coverage: 28 assets</div>
+                        </div>
+                        <button class="btn btn--primary">Start New Scan</button>
+                    </div>
+                </div>
+
+                <div class="vulnerability-list">
+                    <h3>Critical Vulnerabilities</h3>
+                    <table class="vuln-table">
+                        <thead>
+                            <tr>
+                                <th>Vulnerability</th>
+                                <th>Affected Asset</th>
+                                <th>CVSS Score</th>
+                                <th>Risk Level</th>
+                                <th>Remediation</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Unpatched Windows System</td>
+                                <td>Workstation-05</td>
+                                <td>9.1</td>
+                                <td><span class="risk-badge critical">Critical</span></td>
+                                <td>Apply security patches</td>
+                                <td><button class="btn btn--primary btn--sm">Fix Now</button></td>
+                            </tr>
+                            <tr>
+                                <td>Outdated SSL Certificate</td>
+                                <td>Web Server</td>
+                                <td>7.5</td>
+                                <td><span class="risk-badge high">High</span></td>
+                                <td>Update certificate</td>
+                                <td><button class="btn btn--secondary btn--sm">Schedule</button></td>
+                            </tr>
+                            <tr>
+                                <td>Weak Password Policy</td>
+                                <td>Domain Controller</td>
+                                <td>6.8</td>
+                                <td><span class="risk-badge high">High</span></td>
+                                <td>Strengthen policy</td>
+                                <td><button class="btn btn--secondary btn--sm">Configure</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Network Monitoring Module -->
+            <div id="network-monitoring" class="module">
+                <div class="module-header">
+                    <h2>Network Monitoring</h2>
+                    <p>Real-time network traffic analysis and anomaly detection</p>
+                </div>
+
+                <div class="network-stats-grid">
+                    <div class="network-stat">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <div class="stat-value">2.3 GB</div>
+                            <div class="stat-label">Total Traffic</div>
+                        </div>
+                    </div>
+                    <div class="network-stat">
+                        <div class="stat-icon">🚫</div>
+                        <div class="stat-info">
+                            <div class="stat-value">45</div>
+                            <div class="stat-label">Blocked IPs</div>
+                        </div>
+                    </div>
+                    <div class="network-stat">
+                        <div class="stat-icon">⚠️</div>
+                        <div class="stat-info">
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">Suspicious Connections</div>
+                        </div>
+                    </div>
+                    <div class="network-stat">
+                        <div class="stat-icon">📱</div>
+                        <div class="stat-info">
+                            <div class="stat-value">28</div>
+                            <div class="stat-label">Connected Devices</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="network-traffic-chart">
+                    <h3>Network Traffic Analysis</h3>
+                    <canvas id="networkChart" style="position: relative; height: 300px;"></canvas>
+                </div>
+
+                <div class="device-list">
+                    <h3>Connected Devices</h3>
+                    <div class="devices-grid">
+                        <div class="device-item">
+                            <div class="device-icon">💻</div>
+                            <div class="device-info">
+                                <div class="device-name">Admin-Laptop</div>
+                                <div class="device-ip">192.168.1.10</div>
+                                <div class="device-status trusted">Trusted</div>
+                            </div>
+                        </div>
+                        <div class="device-item">
+                            <div class="device-icon">🖥️</div>
+                            <div class="device-info">
+                                <div class="device-name">Workstation-05</div>
+                                <div class="device-ip">192.168.1.45</div>
+                                <div class="device-status warning">Monitoring</div>
+                            </div>
+                        </div>
+                        <div class="device-item">
+                            <div class="device-icon">📱</div>
+                            <div class="device-info">
+                                <div class="device-name">Mobile-Device-12</div>
+                                <div class="device-ip">192.168.1.78</div>
+                                <div class="device-status trusted">Trusted</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compliance Module -->
+            <div id="compliance" class="module">
+                <div class="module-header">
+                    <h2>CERT-In Compliance</h2>
+                    <p>Regulatory compliance monitoring and reporting</p>
+                </div>
+
+                <div class="compliance-overview">
+                    <div class="compliance-score">
+                        <div class="score-circle">
+                            <div class="score-value">89%</div>
+                            <div class="score-label">Compliance Score</div>
+                        </div>
+                    </div>
+                    <div class="compliance-details">
+                        <div class="compliance-item">
+                            <span class="compliance-metric">Incident Reporting</span>
+                            <span class="compliance-status compliant">Compliant</span>
+                        </div>
+                        <div class="compliance-item">
+                            <span class="compliance-metric">Security Policies</span>
+                            <span class="compliance-status compliant">Compliant</span>
+                        </div>
+                        <div class="compliance-item">
+                            <span class="compliance-metric">Vulnerability Management</span>
+                            <span class="compliance-status partial">Partial</span>
+                        </div>
+                        <div class="compliance-item">
+                            <span class="compliance-metric">Access Control</span>
+                            <span class="compliance-status non-compliant">Non-Compliant</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="audit-info">
+                    <h3>Audit Information</h3>
+                    <div class="audit-details">
+                        <div class="audit-item">
+                            <span class="audit-label">Last Audit:</span>
+                            <span class="audit-value">August 15, 2025</span>
+                        </div>
+                        <div class="audit-item">
+                            <span class="audit-label">Next Audit:</span>
+                            <span class="audit-value">November 15, 2025</span>
+                        </div>
+                        <div class="audit-item">
+                            <span class="audit-label">Open Findings:</span>
+                            <span class="audit-value">3</span>
+                        </div>
+                        <div class="audit-item">
+                            <span class="audit-label">Incident Reports:</span>
+                            <span class="audit-value">2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="compliance-actions">
+                    <h3>Required Actions</h3>
+                    <div class="action-list">
+                        <div class="action-item">
+                            <div class="action-priority high">High</div>
+                            <div class="action-description">Implement multi-factor authentication for all admin accounts</div>
+                            <div class="action-deadline">Due: October 15, 2025</div>
+                            <button class="btn btn--primary btn--sm">Take Action</button>
+                        </div>
+                        <div class="action-item">
+                            <div class="action-priority medium">Medium</div>
+                            <div class="action-description">Update incident response procedures</div>
+                            <div class="action-deadline">Due: October 30, 2025</div>
+                            <button class="btn btn--secondary btn--sm">Review</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="compliance-reports">
+                    <h3>Compliance Reports</h3>
+                    <button class="btn btn--primary">Generate Monthly Report</button>
+                    <button class="btn btn--secondary">Download Audit Trail</button>
+                    <button class="btn btn--outline">Export Compliance Data</button>
+                </div>
+            </div>
+
+            <!-- Subscription Module -->
+            <div id="subscription" class="module">
+                <div class="module-header">
+                    <h2>Subscription Management</h2>
+                    <p>Manage your CyberGuard AI subscription and usage</p>
+                </div>
+
+                <div class="subscription-info">
+                    <div class="plan-card">
+                        <div class="plan-header">
+                            <h3>Professional Plan</h3>
+                            <div class="plan-status active">Active</div>
+                        </div>
+                        <div class="plan-features">
+                            <ul>
+                                <li>✓ Advanced Threat Detection</li>
+                                <li>✓ AI Analytics</li>
+                                <li>✓ 24/7 Monitoring</li>
+                                <li>✓ Compliance Reporting</li>
+                                <li>✓ Priority Support</li>
+                            </ul>
+                        </div>
+                        <div class="plan-billing">
+                            <div class="billing-info">
+                                <span>Next Billing: October 30, 2025</span>
+                                <span>₹15,000/month</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="usage-stats">
+                        <h3>Usage Statistics</h3>
+                        <div class="usage-grid">
+                            <div class="usage-item">
+                                <div class="usage-label">Protected Devices</div>
+                                <div class="usage-bar">
+                                    <div class="usage-progress" style="width: 56%"></div>
+                                </div>
+                                <div class="usage-value">28/50</div>
+                            </div>
+                            <div class="usage-item">
+                                <div class="usage-label">Storage Used</div>
+                                <div class="usage-bar">
+                                    <div class="usage-progress" style="width: 60%"></div>
+                                </div>
+                                <div class="usage-value">1.2TB/2TB</div>
+                            </div>
+                            <div class="usage-item">
+                                <div class="usage-label">Monthly Alerts</div>
+                                <div class="usage-bar">
+                                    <div class="usage-progress" style="width: 29%"></div>
+                                </div>
+                                <div class="usage-value">145/500</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subscription-actions">
+                    <h3>Account Actions</h3>
+                    <div class="action-buttons">
+                        <button class="btn btn--primary">Upgrade Plan</button>
+                        <button class="btn btn--secondary">Update Payment Method</button>
+                        <button class="btn btn--outline">Download Invoice</button>
+                        <button class="btn btn--outline">Contact Support</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Alert Modal -->
+    <div id="alertModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Security Alert</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="alert-details">
+                    <div class="alert-severity critical">CRITICAL</div>
+                    <div class="alert-message">Advanced persistent threat detected from IP 192.168.1.45</div>
+                    <div class="alert-timestamp">Detected at: 09:02:15 AM</div>
+                    <div class="alert-confidence">AI Confidence: 98%</div>
+                </div>
+                <div class="alert-recommendations">
+                    <h4>Recommended Actions:</h4>
+                    <ul>
+                        <li>Immediately isolate affected device</li>
+                        <li>Run full system scan</li>
+                        <li>Check for data exfiltration</li>
+                        <li>Update security policies</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--primary">Take Action</button>
+                <button class="btn btn--secondary">Acknowledge</button>
+                <button class="btn btn--outline">Dismiss</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
